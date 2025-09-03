@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Jam Real-Time</title>
+    <link href="https://starckpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script>
+        function updateClock()  {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('clock').textContent = timeString;
+        }
+
+        setInterval(updateClock, 1000);
+        window.onload = updateClock; // update clock immediately on load
+    </script>
+</head>
+<body>
+    <div class="container text-center mt-5">
+        <h1>Jam Real-Time</h1>
+        <div id="clock" class="display-4"></div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootsrapcdn.com/bootsrap/4.5.2/js/bootsrap.min.js"></script>
+</body>
+</html>
